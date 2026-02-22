@@ -3,13 +3,13 @@ require 'json'
 module NodeInfo
   # Represents a NodeInfo 2.1 document
   class Document
-    attr_reader :version, :software, :protocols, :services, :open_registrations, :usage, :metadata
+    attr_reader :metadata, :open_registrations, :protocols, :services, :software, :usage, :version
 
     # Software information
     class Software
       attr_reader :name, :version, :repository, :homepage
 
-      def initialize name:, version:, repository: nil, homepage: nil
+      def initialize name:, version:, homepage: nil, repository: nil
         @name       = name
         @version    = version
         @repository = repository
@@ -40,12 +40,12 @@ module NodeInfo
 
     # Usage statistics
     class Usage
-      attr_reader :users, :local_posts, :local_comments
+      attr_reader :local_comments, :local_posts, :users
 
-      def initialize users: {}, local_posts: nil, local_comments: nil
-        @users = users
-        @local_posts = local_posts
+      def initialize local_comments: nil, local_posts: nil, users: {}
         @local_comments = local_comments
+        @local_posts = local_posts
+        @users = users
       end
 
       def to_h
@@ -81,7 +81,7 @@ module NodeInfo
     end
 
     # Initialize a new NodeInfo document
-    def initialize software:, protocols:, open_registrations: false, metadata: nil, services: nil, usage: nil, version: '2.1'
+    def initialize protocols:, software:, metadata: nil, open_registrations: false, services: nil, usage: nil, version: '2.1'
       @software  = software
       @protocols = protocols
 

@@ -17,12 +17,12 @@ module NodeInfo
       'http://nodeinfo.diaspora.software/ns/schema/2.0'
     ].freeze
 
-    attr_reader :timeout, :follow_redirects
+    attr_reader :follow_redirects, :timeout
 
     # Initialize a new client
-    # @param timeout [Integer] HTTP timeout in seconds (default: 10)
     # @param follow_redirects [Boolean] Whether to follow HTTP redirects (default: true)
-    def initialize timeout: 10, follow_redirects: true
+    # @param timeout [Integer] HTTP timeout in seconds (default: 10)
+    def initialize follow_redirects: true, timeout: 10
       @timeout = timeout
       @follow_redirects = follow_redirects
     end
