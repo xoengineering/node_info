@@ -18,7 +18,7 @@ RSpec.describe NodeInfo::Client do
   end
 
   let :nodeinfo_response do
-    # rubocop:disable Layout/HashAlignment
+    # rubocop:disable-next Layout/HashAlignment
     {
       version: '2.1',
       software: {
@@ -38,7 +38,6 @@ RSpec.describe NodeInfo::Client do
       },
       metadata: {}
     }.to_json
-    # rubocop:enable Layout/HashAlignment
   end
 
   describe '#discover' do
