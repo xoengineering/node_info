@@ -2,7 +2,7 @@ require 'spec_helper'
 
 RSpec.describe NodeInfo::Document do
   let :valid_data do
-    # rubocop:disable Layout/HashAlignment
+    # rubocop:disable-next Layout/HashAlignment
     {
       version: '2.1',
       software: {
@@ -30,7 +30,6 @@ RSpec.describe NodeInfo::Document do
         nodeName: 'My Instance'
       }
     }
-    # rubocop:enable Layout/HashAlignment
   end
 
   describe '.parse' do
@@ -58,7 +57,7 @@ RSpec.describe NodeInfo::Document do
     end
 
     it 'parses minimal document' do
-      # rubocop:disable Layout/HashAlignment
+      # rubocop:disable-next Layout/HashAlignment
       minimal = {
         version: '2.1',
         software: {
@@ -71,7 +70,6 @@ RSpec.describe NodeInfo::Document do
         usage: { users: {} },
         metadata: {}
       }
-      # rubocop:enable Layout/HashAlignment
 
       doc = described_class.parse minimal
       expect(doc.software.name).to eq 'test'
