@@ -41,6 +41,11 @@ Style/FrozenStringLiteralComment:
 Style/Documentation:
   Enabled: false
 
+# rubocop-md lints all README code blocks as one file
+Style/OneClassPerFile:
+  Exclude:
+    - "**/*.md"
+
 Style/MethodDefParentheses:
   EnforcedStyle: require_no_parentheses
 
